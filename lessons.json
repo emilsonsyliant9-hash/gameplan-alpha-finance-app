@@ -1,0 +1,64 @@
+[
+  {
+    "unit": 1,
+    "id": 1,
+    "slug": "what-is-a-stock",
+    "title": "What is a Stock?",
+    "content": "A stock is ownership in a company.",
+    "quiz": [
+      {
+        "q": "Owning a stock means you own\u2026",
+        "options": [
+          "A loan",
+          "Part of the company"
+        ],
+        "a": 1
+      },
+      {
+        "q": "All stocks pay dividends.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "a": 1
+      }
+    ],
+    "terms": [
+      {
+        "term": "Market Cap",
+        "def": "Price \u00d7 shares outstanding."
+      }
+    ]
+  },
+  {
+    "unit": 1,
+    "id": 2,
+    "slug": "compound-interest",
+    "title": "Compound Interest",
+    "content": "Compounding is earning interest on interest.",
+    "quiz": [
+      {
+        "q": "Compounding earns on\u2026",
+        "options": [
+          "Principal only",
+          "Principal plus past interest"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Starting early gives\u2026",
+        "options": [
+          "More periods",
+          "Fewer periods"
+        ],
+        "a": 0
+      }
+    ],
+    "terms": [
+      {
+        "term": "Future Value",
+        "def": "Projected value in the future."
+      }
+    ]
+  }
+]

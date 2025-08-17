@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gameplan Alpha — Finance Learn</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1b2b">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="favicon.svg" alt="GA" class="logo-img" />
+      <div class="brand-text">
+        <h1>Gameplan Alpha</h1>
+        <div class="subtitle">Finance Microlearning</div>
+      </div>
+    </div>
+    <nav>
+      <button class="tab-btn" data-tab="daily">Daily</button>
+      <button class="tab-btn" data-tab="lessons">Lessons</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+      <button class="tab-btn" data-tab="glossary">Glossary</button>
+      <button class="tab-btn" data-tab="tools">Tools</button>
+      <button class="tab-btn" data-tab="progress">Progress</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <div id="backup-banner" class="banner hidden">
+    <span>Back up your progress (recommended weekly).</span>
+    <div class="actions">
+      <button id="btn-backup-now" class="small">Download backup</button>
+      <button id="btn-dismiss-backup" class="small outline">Dismiss</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="daily" class="tab active">
+      <h2>Daily Lesson</h2>
+      <p class="muted">2–3 minutes a day. Keep your streak alive.</p>
+      <div id="daily-lesson" class="card"></div>
+      <div class="actions">
+        <button id="btn-take-quiz" class="outline">Take Quiz</button>
+        <button id="btn-mark-complete" class="primary">Mark Today Done</button>
+      </div>
+    </section>
+
+    <section id="lessons" class="tab">
+      <h2>All Lessons</h2>
+      <div class="unit-switch">
+        <button id="btn-unit1" class="chip active">Unit 1 — Foundations</button>
+        <button id="btn-unit2" class="chip">Unit 2 — Next Steps</button>
+      </div>
+      <div id="lessons-list" class="list"></div>
+      <div class="muted small">Tip: Replace content via <b>Settings → Import Lessons</b>.</div>
+    </section>
+
+    <section id="quiz" class="tab">
+      <h2>Quick Quiz</h2>
+      <div id="quiz-box" class="card"></div>
+      <div id="quiz-actions" class="actions"></div>
+    </section>
+
+    <section id="flashcards" class="tab">
+      <h2>Flashcards (Spaced Repetition)</h2>
+      <p class="muted small">Mark <b>Again</b> or <b>Good</b>. Cards graduate through levels (1→5) with increasing review intervals.</p>
+      <div id="flashcard" class="card flash"></div>
+      <div class="actions">
+        <button id="btn-prev" class="outline">Prev</button>
+        <button id="btn-flip">Flip</button>
+        <button id="btn-next" class="outline">Next</button>
+        <span class="spacer"></span>
+        <button id="btn-again" class="danger">Again</button>
+        <button id="btn-good" class="primary">Good</button>
+      </div>
+      <div class="muted small" id="srs-meta"></div>
+    </section>
+
+    <section id="glossary" class="tab">
+      <h2>Glossary</h2>
+      <input id="glossary-search" type="search" placeholder="Search terms…" />
+      <div id="glossary-list" class="list"></div>
+    </section>
+
+    <section id="tools" class="tab">
+      <h2>Tools</h2>
+
+      <div class="card">
+        <h3>Compound Interest Calculator</h3>
+        <div class="grid two">
+          <label class="form-field">
+            <span>Starting Amount ($)</span>
+            <input id="ci-principal" type="number" min="0" step="0.01" value="1000" />
+          </label>
+          <label class="form-field">
+            <span>Monthly Contribution ($)</span>
+            <input id="ci-monthly" type="number" min="0" step="0.01" value="100" />
+          </label>
+          <label class="form-field">
+            <span>Annual Rate (%)</span>
+            <input id="ci-rate" type="number" min="0" step="0.01" value="7" />
+          </label>
+          <label class="form-field">
+            <span>Compounds</span>
+            <select id="ci-frequency">
+              <option value="12">Monthly</option>
+              <option value="4">Quarterly</option>
+              <option value="1">Yearly</option>
+              <option value="365">Daily (approx)</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Years</span>
+            <input id="ci-years" type="number" min="1" step="1" value="10" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="ci-run" class="primary">Calculate</button>
+          <button id="ci-export" class="outline">Export CSV</button>
+        </div>
+        <div id="ci-summary" class="muted small" style="margin-top:.5rem;"></div>
+        <div id="ci-table" class="list" style="margin-top:.5rem;"></div>
+        <p class="muted small">Formula used: contributions compound at frequency <code>n</code> (approx. monthly deposits added then compounded). This is an educational tool.</p>
+      </div>
+
+      <div class="card">
+        <h3>Sharpe & Beta Explainer</h3>
+        <p class="muted small">Sharpe measures excess return per unit of risk. Beta measures sensitivity to the market.</p>
+        <div class="grid two">
+          <label class="form-field">
+            <span>Expected Portfolio Return (%/yr)</span>
+            <input id="sh-portfolio" type="number" step="0.01" value="8" />
+          </label>
+          <label class="form-field">
+            <span>Risk-Free Rate (%/yr)</span>
+            <input id="sh-riskfree" type="number" step="0.01" value="4" />
+          </label>
+          <label class="form-field">
+            <span>Portfolio Volatility (%/yr)</span>
+            <input id="sh-vol" type="number" step="0.01" value="15" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="sh-calc" class="primary">Compute Sharpe</button>
+        </div>
+        <div id="sh-output" class="muted small"></div>
+
+        <hr class="line">
+
+        <div class="grid two">
+          <label class="form-field">
+            <span>Correlation (ρ, portfolio vs. market)</span>
+            <input id="bt-rho" type="number" step="0.01" value="0.8" />
+          </label>
+          <label class="form-field">
+            <span>Portfolio Volatility (%/yr)</span>
+            <input id="bt-sigp" type="number" step="0.01" value="15" />
+          </label>
+          <label class="form-field">
+            <span>Market Volatility (%/yr)</span>
+            <input id="bt-sigm" type="number" step="0.01" value="18" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="bt-calc" class="primary">Compute Beta</button>
+        </div>
+        <div id="bt-output" class="muted small"></div>
+
+        <p class="muted small">Formulas: Sharpe = (E[Rᵖ] − Rf) / σᵖ. Beta β = ρ × (σᵖ / σᵐ). For rough intuition only; use proper data for decisions.</p>
+      </div>
+    </section>
+
+    <section id="progress" class="tab">
+      <h2>Your Progress</h2>
+      <div id="progress-overview" class="grid"></div>
+      <div class="actions">
+        <button id="btn-export">Export Progress</button>
+        <label class="upload">
+          <input type="file" id="file-import" accept="application/json" hidden />
+          <span>Import Progress</span>
+        </label>
+        <button id="btn-reset" class="danger">Reset</button>
+      </div>
+    </section>
+
+    <section id="settings" class="tab">
+      <h2>Settings</h2>
+      <div class="card">
+        <h3>Content (CMS)</h3>
+        <div class="actions">
+          <button id="btn-export-lessons" class="outline">Export Current Lessons</button>
+          <label class="upload">
+            <input type="file" id="file-import-lessons" accept="application/json" hidden />
+            <span>Import Lessons (JSON)</span>
+          </label>
+        </div>
+        <p class="muted small">Host <code>lessons.json</code> alongside <code>index.html</code> for auto-load; otherwise embedded content is used.</p>
+      </div>
+      <div class="card">
+        <h3>Daily Reminder</h3>
+        <p>Get a browser reminder each day (8pm local).</p>
+        <div class="actions">
+          <button id="btn-enable-notifs">Enable Notifications</button>
+          <button id="btn-test-notif" class="outline">Test Notification</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Disclaimer</h3>
+        <p class="muted small">
+          Educational content only. This app does not provide financial advice. Nothing here is a recommendation to 
+          buy, sell, or hold any asset. Do your own research.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>&copy; <span id="year"></span> Gameplan Alpha</span>
+    <span class="sep">•</span>
+    <a href="#" id="install" class="install-link">Install App</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

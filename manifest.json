@@ -1,0 +1,16 @@
+{
+  "name": "Gameplan Alpha \u2014 Finance Learn",
+  "short_name": "GA Finance",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1320",
+  "theme_color": "#0b1b2b",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
